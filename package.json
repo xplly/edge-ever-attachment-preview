@@ -1,0 +1,21 @@
+{
+  "name": "edgeever-plugin-attachment-preview",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "EdgeEver 插件：点击附件在插件内直接预览 PDF/Office/文本（自带渲染库，无外部依赖）。",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "docx-preview": "0.4.1",
+    "esbuild": "0.25.0",
+    "jszip": "3.10.1",
+    "pptx-preview": "1.0.7",
+    "xlsx": "0.18.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

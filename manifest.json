@@ -1,0 +1,60 @@
+{
+  "type": "plugin",
+  "id": "com.attachment.preview",
+  "name": "速览 Peek",
+  "version": "2.2.3",
+  "apiVersion": "2",
+  "settingsUi": "host",
+  "description": "点击附件直接在 EdgeEver 内以页面形式预览：PDF、Word(.docx)、Excel(.xlsx/.xls)、PowerPoint(.pptx)、文本/代码/CSV。全部浏览器端渲染，无需外部服务。",
+  "locales": {
+    "zh-CN": {
+      "name": "速览 Peek",
+      "description": "点击附件直接在 EdgeEver 内以页面形式预览：PDF、Word(.docx)、Excel(.xlsx/.xls)、PowerPoint(.pptx)、文本/代码/CSV。全部浏览器端渲染，无需外部服务。"
+    },
+    "en-US": {
+      "name": "Peek",
+      "description": "Preview attachments inline in EdgeEver: PDF, Word(.docx), Excel(.xlsx/.xls), PowerPoint(.pptx), text/code/CSV. Fully client-side rendered, no external service."
+    }
+  },
+  "entry": "./main.js",
+  "platforms": ["web", "desktop"],
+  "permissions": [
+    "resources:read",
+    "editor:read",
+    "ui:commands",
+    "ui:notices",
+    "ui:panels"
+  ],
+  "settings": {
+    "fields": [
+      {
+        "key": "intercept_extensions",
+        "type": "text",
+        "label": "由插件接管的扩展名（逗号分隔）",
+        "default": "pdf,doc,docx,xls,xlsx,ppt,pptx,txt,md,csv,json,xml,log,yml,yaml"
+      },
+      {
+        "key": "office_render_max_mb",
+        "type": "text",
+        "label": "Office 内联渲染大小上限（MB）",
+        "default": "30"
+      },
+      {
+        "key": "intercept_mode",
+        "type": "select",
+        "label": "点击拦截方式",
+        "default": "replace",
+        "options": [
+          { "value": "replace", "label": "拦截默认行为，直接预览" },
+          { "value": "assist", "label": "保留默认行为，同时预览" }
+        ]
+      },
+      {
+        "key": "match_plain_text",
+        "type": "boolean",
+        "label": "同时接管正文中附件文件名的点击",
+        "default": true
+      }
+    ]
+  }
+}
